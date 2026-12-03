@@ -1,4 +1,4 @@
-"""Privacy of the query log (FR-07; Chapter 4.4, Table 19 - query logs specification).
+"""Privacy of the query log (FR-07).
 
 1. Masking: before a student question is written to CONVERSATION_LOGS, e-mail addresses,
    telephone numbers and long digit sequences (e.g. student or civil ID numbers) are replaced
@@ -24,7 +24,7 @@ _LONG_NUMBER = re.compile(rf"\+?{_DIGIT}(?:[\s\-.]?{_DIGIT}){{6,}}")
 
 
 def mask_personal_details(text: str) -> str:
-    """Replace e-mail addresses and long digit sequences with placeholders (Table 19)."""
+    """Replace e-mail addresses and long digit sequences with placeholders."""
     text = _EMAIL.sub(EMAIL_MASK, text)
     return _LONG_NUMBER.sub(NUMBER_MASK, text)
 

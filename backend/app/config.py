@@ -41,7 +41,7 @@ class Config:
     RATELIMIT_STORAGE_URI = "memory://"
     RATELIMIT_HEADERS_ENABLED = True
 
-    # Query-log retention (Table 19): free text older than this is removed by `flask purge-logs`
+    # Query-log retention: free text older than this is removed by `flask purge-logs`
     LOG_RETENTION_DAYS = int(os.getenv("LOG_RETENTION_DAYS", "365"))
 
     SERVE_FRONTEND = os.getenv("SERVE_FRONTEND", "1") == "1"  # local runs only; Nginx serves it in Docker

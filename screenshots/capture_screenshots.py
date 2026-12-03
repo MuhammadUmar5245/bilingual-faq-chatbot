@@ -1,4 +1,4 @@
-"""Capture screenshots of every function for Chapter 5.1.2 (Playwright).
+"""Capture screenshots of every function (Playwright).
 
 Run against a FRESH Docker deployment (so statistics only reflect this demonstration session):
     docker compose down -v && CHAT_RATE_LIMIT="1000 per minute" docker compose up -d

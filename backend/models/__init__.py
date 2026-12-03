@@ -1,4 +1,4 @@
-"""SQLAlchemy data model (Chapter 3.5.2 / Chapter 4.4 Data Model).
+"""SQLAlchemy data model.
 
 Schema 1 - FAQ knowledge base: categories, faqs, settings, admin_users.
 Schema 2 - Interaction data: conversation_logs, feedback (FR-07).

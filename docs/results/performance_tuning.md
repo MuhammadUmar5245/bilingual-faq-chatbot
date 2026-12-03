@@ -47,7 +47,7 @@ old index until the new one is ready would remove this stall (future work).
 `GUNICORN_WORKERS=6`, `GUNICORN_THREADS=4` (and `--worker-connections` = threads), `TORCH_THREADS=2`, and the single-thread BLAS/OpenMP
 environment variables baked into `backend/Dockerfile`. Memory use of the API container is about
 4 GB with 6 workers (each loads its own copy of the SBERT model); on a smaller server use fewer
-workers, e.g. `GUNICORN_WORKERS=2` for a 4 GB machine (Table 13 minimum), and re-run the load test.
+workers, e.g. `GUNICORN_WORKERS=2` for a 4 GB machine (minimum spec), and re-run the load test.
 
 Note: the per-IP chat rate limit was raised for these runs (`CHAT_RATE_LIMIT="100000 per minute"`)
 because all 50 simulated users share one IP address.

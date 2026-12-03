@@ -1,4 +1,4 @@
-# Requirements (from Chapter 3 SRS, cleaned up)
+# Requirements
 
 ## Functional Requirements
 
@@ -25,7 +25,3 @@
 | NF-04 | Availability | Containerised with Docker; runs on Docker Engine 20.10+ | Deployment check |
 | NF-05 | Security | Admin login required; passwords stored with bcrypt | Security review |
 | NF-06 | Maintainability | FAQs updatable by staff via dashboard without code | Staff task test |
-
-> Note: FR-01 in the original Chapter 3 table contained a copy-paste error
-> (it repeated the elicitation sentence). The wording above is the intended
-> requirement — update Table 11 in the report to match.

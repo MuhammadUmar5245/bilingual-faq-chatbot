@@ -1,6 +1,6 @@
 """Hybrid retrieval pipeline (FR-01, FR-02, FR-03, FR-05, NF-02).
 
-Flow (Chapter 3, Figure 4 - Activity Diagram):
+Flow:
     detect language -> preprocess -> TF-IDF cosine
       -> score >= tfidf_threshold            : answer (method = "tfidf")
       -> else SBERT semantic similarity, fused with the TF-IDF evidence:

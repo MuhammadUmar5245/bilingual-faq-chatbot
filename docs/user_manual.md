@@ -159,7 +159,7 @@ Changes apply to the chatbot immediately.
 
 # Part C — Installation (IT staff)
 
-Requirements: Docker Engine 20.10+ with Docker Compose (Table 13).
+Requirements: Docker Engine 20.10+ with Docker Compose.
 
 ```
 docker compose up --build

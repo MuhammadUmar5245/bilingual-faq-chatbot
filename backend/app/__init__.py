@@ -52,7 +52,7 @@ def create_app(config_class=Config) -> Flask:
     @app.cli.command("purge-logs")
     @click.option("--days", type=int, default=None, help="Retention period (default LOG_RETENTION_DAYS)")
     def purge_logs(days):
-        """Remove the free text of queries older than the retention period (Table 19)."""
+        """Remove the free text of queries older than the retention period."""
         from app.privacy import purge_old_query_text
         days = days if days is not None else app.config["LOG_RETENTION_DAYS"]
         click.echo(f"query_text removed from {purge_old_query_text(days)} log row(s) older than {days} days")

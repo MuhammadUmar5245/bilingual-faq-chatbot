@@ -1,4 +1,4 @@
-"""Quasi-experiment (Chapter 3.2.1): keyword match vs TF-IDF vs SBERT vs Hybrid (NF-02).
+"""Method comparison: keyword match vs TF-IDF vs SBERT vs Hybrid (NF-02).
 
 Usage (from backend/):  python -m nlp.evaluate
 
@@ -38,7 +38,7 @@ DATA = PROJECT / "data"
 OUT = PROJECT / "docs" / "results"
 
 CATEGORIES = ["Admissions", "Registration", "Fees", "Academic Programmes", "Examinations", "Student Services"]
-SPEC_TFIDF_THRESHOLD = 0.75  # value from Chapter 3.6, kept for the TF-IDF stage of the hybrid
+SPEC_TFIDF_THRESHOLD = 0.75  # specified value, kept for the TF-IDF stage of the hybrid
 GRID = np.round(np.arange(0.05, 0.96, 0.01), 2)
 FUSION_GRID = [0.3, 0.4, 0.5, 0.6, 0.7]
 
@@ -131,7 +131,7 @@ def tune_hybrid(T, S, y, dev, cat_of, weights):
 
 # --------------------------------------------------------------------------- extra analyses
 def svm_report(pred, true, mask, lang):
-    """NF-02: linear SVM intent (category) accuracy on the in-scope held-out queries (Table 25).
+    """NF-02: linear SVM intent (category) accuracy on the in-scope held-out queries.
     The SVM is trained on FAQ questions and keywords only, never on test queries."""
     from sklearn.metrics import precision_recall_fscore_support
     p, t, lg = pred[mask], true[mask], lang[mask]
@@ -146,7 +146,7 @@ def svm_report(pred, true, mask, lang):
 
 
 def sensitivity_table(T, S, y, dev, cat_of, sbert_th, w):
-    """Tuning-split accuracy at the chosen values and their neighbours (Table 16).
+    """Tuning-split accuracy at the chosen values and their neighbours.
     One parameter is varied at a time; the other two keep their chosen values."""
     def row(param, value, tt, ww, th):
         m = metrics(y, decide_hybrid(T, S, tt, ww, th)[0], dev, cat_of)

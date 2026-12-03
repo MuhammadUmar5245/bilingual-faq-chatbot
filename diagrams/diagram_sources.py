@@ -1,4 +1,4 @@
-"""Mermaid sources for all report diagrams (Chapters 3-4). Run render.py to write .mmd + .png files."""
+"""Mermaid sources for all architecture and design diagrams. Run render.py to write .mmd + .png files."""
 
 DIAGRAMS = {}
 

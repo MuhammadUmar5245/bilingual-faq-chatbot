@@ -325,7 +325,7 @@ export default function Widget({ apiBase, defaultLang = "en", title, startOpen =
               <div className="msg bot">
                 <div className="bubble">{t.greeting}</div>
               </div>
-              {/* Table 19: students are asked not to enter personal details */}
+              {/* Privacy: students are asked not to enter personal details */}
               <p className="privacy-note">{t.privacy}</p>
               {messages.length === 0 && popular.length > 0 && (
                 <div className="welcome-block">

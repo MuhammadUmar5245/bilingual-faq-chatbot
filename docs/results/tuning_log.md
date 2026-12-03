@@ -17,7 +17,7 @@ All numbers below were produced by running the code; the final numbers are in
 Top-1 accuracy on in-scope queries, ignoring thresholds:
 TF-IDF 80.2 % (EN 83.6 %, AR 73.1 %), SBERT 72.0 % (EN 74.7 %, AR 66.3 %).
 
-**Finding 1 — the 0.75 TF-IDF threshold from Chapter 3.6 is rarely reached.** Correct TF-IDF
+**Finding 1 — the specified 0.75 TF-IDF threshold is rarely reached.** Correct TF-IDF
 matches have a median cosine of about 0.50, so with 0.75 almost every query falls through
 to SBERT, which on its own is weaker than TF-IDF. The spec hybrid (TF-IDF ≥ 0.75, else SBERT)
 therefore behaves almost like SBERT alone.
@@ -78,7 +78,7 @@ Result after Step 3: hybrid **85.6 % held-out / 87.3 % full** (target met).
 | TF-IDF features | stemmed word 1–2-grams (0.6) + char 3–5-grams (0.4) | `nlp/tfidf_retriever.py` |
 | SBERT model | paraphrase-multilingual-MiniLM-L12-v2 | `SBERT_MODEL` env var |
 
-Observation for the report: with the 0.75 TF-IDF threshold only a small share of queries is
+Observation: with the 0.75 TF-IDF threshold only a small share of queries is
 answered directly by TF-IDF (see "Hybrid answers by stage" in `results.md`); panel A of
 `threshold_sweep.png` shows that lowering the TF-IDF threshold does not change hybrid accuracy
 much, because the fused SBERT stage already uses the TF-IDF evidence. The 0.75 default was

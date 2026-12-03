@@ -22,7 +22,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 
 
 def _trim(path, pad=24):
-    """Crop surrounding white space so the diagram fills the figure in the report."""
+    """Crop surrounding white space so the diagram fills the figure in the docs."""
     from PIL import Image, ImageChops
     img = Image.open(path).convert("RGB")
     bbox = ImageChops.difference(img, Image.new("RGB", img.size, "white")).getbbox()

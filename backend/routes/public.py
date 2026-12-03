@@ -114,7 +114,7 @@ def chat():
     body["suggestions"] = [_faq_brief(alts[i], lang) for i in alt_ids if i in alts][:3]
 
     elapsed = (time.perf_counter() - start) * 1000
-    # Only the stored copy is masked (Table 19); retrieval above used the original question.
+    # Only the stored copy is masked; retrieval above used the original question.
     log = ConversationLog(session_id=session_id, query_text=mask_personal_details(message), detected_lang=lang,
                           matched_faq_id=result.faq_id, confidence=result.confidence, method=result.method,
                           category=body.get("category"), response_ms=elapsed)

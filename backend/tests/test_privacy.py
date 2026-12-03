@@ -1,4 +1,4 @@
-"""Query-log privacy (FR-07; Chapter 4.4, Table 19): masking of personal details and retention."""
+"""Query-log privacy (FR-07): masking of personal details and retention."""
 from datetime import timedelta
 
 import pytest
@@ -30,7 +30,7 @@ def test_ordinary_questions_are_unchanged(text):
     assert mask_personal_details(text) == text
 
 
-def test_chat_log_stores_masked_text_but_answers_normally(client, app):  # FR-07, Table 19
+def test_chat_log_stores_masked_text_but_answers_normally(client, app):  # FR-07
     msg = "How do I pay the tuition fees? my number is 91234567, email a.b@x.om"
     r = client.post("/api/chat", json={"message": msg, "session_id": "privacy"})
     assert r.status_code == 200 and r.json["query"] == msg
@@ -40,7 +40,7 @@ def test_chat_log_stores_masked_text_but_answers_normally(client, app):  # FR-07
         assert NUMBER_MASK in log.query_text and EMAIL_MASK in log.query_text
 
 
-def test_purge_removes_only_old_free_text(app):  # Table 19 retention
+def test_purge_removes_only_old_free_text(app):  # retention
     with app.app_context():
         old = ConversationLog(session_id="s", query_text="old question", detected_lang="en", method="tfidf",
                               matched_faq_id=1, confidence=0.9, category="Fees",
